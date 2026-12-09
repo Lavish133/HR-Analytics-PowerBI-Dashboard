@@ -1,0 +1,26 @@
+// ============================================================
+// HR Analytics Dashboard - Core DAX Measures
+// Table: 'HR_Project_Power BI'
+// ============================================================
+
+Total Employees =
+COUNTROWS('HR_Project_Power BI')
+
+Employees left =
+CALCULATE(
+    COUNTROWS('HR_Project_Power BI'),
+    'HR_Project_Power BI'[Attrition] = "Yes"
+)
+
+Active Employees =
+[Total Employees] - [Employees left]
+
+Attrition rate =
+DIVIDE(
+    [Employees left],
+    [Total Employees],
+    0
+)
+
+Average monthly income =
+AVERAGE('HR_Project_Power BI'[MonthlyIncome])
